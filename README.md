@@ -1,13 +1,13 @@
-# Sistem Penilaian Kinerja Guru Honorer - Metode MOORA
+# Sistem Penilaian Kinerja - Metode MOORA (Laravel)
 
 Sistem Pendukung Keputusan untuk menentukan rekomendasi jurusan siswa menggunakan metode MOORA (Multi-Objective Optimization on the basis of Ratio Analysis).
 
 ## Teknologi yang Digunakan
 
-- **Backend:** PHP Native (Procedural & OOP)
-- **Database:** MySQL
-- **Frontend:** Bootstrap 5, HTML, CSS
-- **Server:** Laragon (XAMPP/WAMP juga bisa)
+- **Framework:** Laravel 10
+- **Database:** PostgreSQL (Supabase)
+- **Frontend:** Bootstrap 5, Blade Template
+- **PHP:** 8.1+
 
 ## Fitur Utama
 
@@ -43,48 +43,50 @@ Sistem Pendukung Keputusan untuk menentukan rekomendasi jurusan siswa menggunaka
 ### 1. Persiapan
 
 Pastikan Anda sudah menginstall:
-- Laragon (atau XAMPP/WAMP)
-- PHP 7.4 atau lebih tinggi
-- MySQL 5.7 atau lebih tinggi
+- PHP 8.1 atau lebih tinggi
+- Composer
+- PostgreSQL Client (jika ingin akses database lokal)
 
-### 2. Ekstrak File
+### 2. Clone/Download Project
 
-Ekstrak folder `spk-moora` ke dalam folder `htdocs` di Laragon:
-```
-C:\laragon\www\spk-moora
-```
+Download atau clone project ini ke komputer Anda.
 
-### 3. Import Database
+### 3. Install Dependencies
 
-1. Buka Laragon dan start Apache & MySQL
-2. Buka phpMyAdmin (http://localhost/phpmyadmin)
-3. Buat database baru dengan nama `spk_moora`
-4. Import file `database.sql` yang ada di folder `spk-moora`
-   - Klik database `spk_moora`
-   - Pilih tab "Import"
-   - Pilih file `database.sql`
-   - Klik "Go"
-
-### 4. Konfigurasi Database (Opsional)
-
-Jika perlu mengubah konfigurasi database, edit file:
-```
-spk-moora/config/database.php
+Jalankan perintah berikut di terminal:
+```bash
+composer install
+npm install
 ```
 
-Ubah sesuai dengan setting MySQL Anda:
-```php
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'spk_moora');
+### 4. Konfigurasi Environment
+
+File `.env` sudah dikonfigurasi untuk menggunakan Supabase. Database sudah siap digunakan dengan data default.
+
+### 5. Generate Application Key
+
+```bash
+php artisan key:generate
 ```
 
-### 5. Akses Aplikasi
+### 6. Build Assets
 
-Buka browser dan akses:
+```bash
+npm run build
 ```
-http://localhost/spk-moora
+
+### 7. Jalankan Aplikasi
+
+Gunakan PHP built-in server:
+```bash
+php artisan serve
+```
+
+Atau gunakan Laravel Valet, Laragon, atau web server lainnya.
+
+Akses aplikasi di browser:
+```
+http://localhost:8000
 ```
 
 ## Akun Default
@@ -141,21 +143,27 @@ Setelah import database, Anda bisa login dengan akun berikut:
    - Lihat semua hasil perhitungan
    - Cetak laporan
 
-## Struktur Folder
+## Struktur Folder Laravel
 
 ```
 spk-moora/
-├── admin/              # Halaman untuk Admin
-├── guru_bk/           # Halaman untuk Guru BK
-├── siswa/             # Halaman untuk Siswa
-├── config/            # Konfigurasi database dan aplikasi
-├── includes/          # File header dan footer
-├── library/           # Library MOORA
-├── assets/            # CSS, JS, dan file statis
-├── database.sql       # File SQL database
-├── index.php          # Halaman utama
-├── login.php          # Halaman login
-└── logout.php         # Proses logout
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/    # AdminController, GuruBKController, SiswaController
+│   │   └── Middleware/     # RoleMiddleware
+│   ├── Models/             # User, Siswa, Kriteria, Penilaian, HasilMoora
+│   └── Services/           # MooraService (logika perhitungan)
+├── config/                 # Konfigurasi Laravel
+├── database/
+│   └── migrations/         # Database schema (Supabase)
+├── public/                 # Entry point aplikasi
+├── resources/
+│   ├── views/              # Blade templates (Admin, Guru BK, Siswa)
+│   ├── css/
+│   └── js/
+├── routes/
+│   └── web.php            # Route definitions
+└── .env                   # Environment configuration
 ```
 
 ## Metode MOORA
@@ -179,30 +187,37 @@ spk-moora/
 
 ## Troubleshooting
 
-### Error: Access Denied for user
-**Solusi:** Periksa username dan password MySQL di `config/database.php`
+### Error: Class not found
+**Solusi:** Jalankan `composer dump-autoload` atau `composer install`
 
-### Error: Database tidak ditemukan
-**Solusi:** Pastikan database `spk_moora` sudah dibuat dan file `database.sql` sudah diimport
+### Error: Database connection
+**Solusi:** Periksa konfigurasi database di file `.env` dan pastikan koneksi ke Supabase berjalan
 
-### Halaman blank/error 500
+### Error: Permission denied
 **Solusi:**
-- Pastikan PHP extensions mysqli sudah aktif
-- Cek file error.log di Laragon
-- Pastikan semua file memiliki permission yang benar
+```bash
+chmod -R 775 storage bootstrap/cache
+```
 
 ### Hasil perhitungan tidak muncul
 **Solusi:**
 - Pastikan siswa sudah dinilai untuk semua kriteria
 - Jalankan ulang proses MOORA dari menu Guru BK
 
+### Error 404 Not Found
+**Solusi:**
+- Pastikan file `.htaccess` ada di folder `public/`
+- Jika menggunakan PHP built-in server, gunakan `php artisan serve`
+
 ## Pengembangan
 
-Aplikasi ini menggunakan PHP Native tanpa framework. Untuk pengembangan lebih lanjut:
+Aplikasi ini menggunakan Laravel Framework. Untuk pengembangan lebih lanjut:
 
 1. Tambah kriteria baru melalui menu Admin → Kelola Kriteria
 2. Sesuaikan bobot kriteria sesuai kebutuhan (total harus = 1)
-3. Modifikasi logika rekomendasi di file `library/moora.php`
+3. Modifikasi logika rekomendasi di `app/Services/MooraService.php`
+4. Tambah fitur baru dengan membuat Controller dan View di Laravel
+5. Gunakan Eloquent ORM untuk query database
 
 ## Lisensi
 
@@ -212,6 +227,16 @@ Aplikasi ini dibuat untuk keperluan pendidikan dan pembelajaran.
 
 Jika ada pertanyaan atau butuh bantuan, silakan hubungi administrator sistem.
 
+## Fitur Laravel yang Digunakan
+
+- **Eloquent ORM** untuk interaksi database
+- **Blade Template Engine** untuk view
+- **Middleware** untuk role-based access control
+- **Service Layer** untuk logika bisnis (MooraService)
+- **Migration** untuk schema database (Supabase)
+- **Routing** dengan named routes
+- **Authentication** dengan Laravel Auth
+
 ---
 
-**Selamat Menggunakan Sistem Penilaian Kinerja Guru Honorer!**
+**Selamat Menggunakan Sistem SPK MOORA dengan Laravel!**
