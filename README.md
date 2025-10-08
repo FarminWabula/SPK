@@ -4,10 +4,10 @@ Sistem Pendukung Keputusan untuk menentukan rekomendasi jurusan siswa menggunaka
 
 ## Teknologi yang Digunakan
 
-- **Framework:** Laravel 10
+- **Framework:** Laravel 11
 - **Database:** PostgreSQL (Supabase)
 - **Frontend:** Bootstrap 5, Blade Template
-- **PHP:** 8.1+
+- **PHP:** 8.2+
 
 ## Fitur Utama
 
@@ -43,7 +43,7 @@ Sistem Pendukung Keputusan untuk menentukan rekomendasi jurusan siswa menggunaka
 ### 1. Persiapan
 
 Pastikan Anda sudah menginstall:
-- PHP 8.1 atau lebih tinggi
+- PHP 8.2 atau lebih tinggi
 - Composer
 - PostgreSQL Client (jika ingin akses database lokal)
 

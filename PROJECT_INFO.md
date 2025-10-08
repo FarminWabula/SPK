@@ -6,10 +6,10 @@ Sistem Penilaian Kinerja menggunakan metode MOORA (Multi-Objective Optimization 
 
 ## Technology Stack
 
-- **Backend Framework:** Laravel 10
+- **Backend Framework:** Laravel 11
 - **Database:** PostgreSQL (Supabase)
 - **Frontend:** Bootstrap 5, Blade Template Engine
-- **PHP Version:** 8.1+
+- **PHP Version:** 8.2+
 - **Authentication:** Laravel Auth with custom role-based middleware
 - **Asset Bundler:** Vite
 
@@ -180,7 +180,7 @@ The system implements MOORA method with the following steps:
 
 ## Installation Requirements
 
-1. PHP 8.1+
+1. PHP 8.2+
 2. Composer
 3. Node.js & NPM
 4. PostgreSQL client (optional)

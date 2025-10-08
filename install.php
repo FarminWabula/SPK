@@ -15,8 +15,8 @@ if (file_exists('.env') && filesize('.env') > 0) {
 echo "\n1. Checking PHP version...\n";
 $phpVersion = PHP_VERSION;
 echo "   PHP Version: $phpVersion\n";
-if (version_compare($phpVersion, '8.1.0', '<')) {
-    echo "   ✗ PHP 8.1 or higher is required\n";
+if (version_compare($phpVersion, '8.2.0', '<')) {
+    echo "   ✗ PHP 8.2 or higher is required for Laravel 11\n";
     exit(1);
 }
 echo "   ✓ PHP version is compatible\n";
